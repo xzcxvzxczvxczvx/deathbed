@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e85a5a"/>
+      <stop offset="40%" stop-color="#c93535"/>
+      <stop offset="80%" stop-color="#9e2020"/>
+      <stop offset="100%" stop-color="#6f1414"/>
+    </linearGradient>
+    <filter id="redGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .a {
+      font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+      font-size: 26px;
+      fill: url(#redGrad);
+      letter-spacing: -0.02em;
+      white-space: pre;
+    }
+  </style>
+  <g filter="url(#redGlow)">
+    <text class="a" x="50%" y="32"  text-anchor="middle" xml:space="preserve">█████  ██████  ████  ██████ █    █ █████  ██████ █████</text>
+    <text class="a" x="50%" y="62"  text-anchor="middle" xml:space="preserve">█    █ █      █    █   ██   █    █ █    █ █      █    █</text>
+    <text class="a" x="50%" y="92"  text-anchor="middle" xml:space="preserve">█    █ █████  █    █   ██   ██████ █████  █████  █    █</text>
+    <text class="a" x="50%" y="122" text-anchor="middle" xml:space="preserve">█    █ █      ██████   ██   █    █ █    █ █      █    █</text>
+    <text class="a" x="50%" y="152" text-anchor="middle" xml:space="preserve">█    █ █      █    █   ██   █    █ █    █ █      █    █</text>
+    <text class="a" x="50%" y="182" text-anchor="middle" xml:space="preserve">█████  ██████ █    █   ██   █    █ █████  ██████ █████ </text>
+  </g>
+</svg>

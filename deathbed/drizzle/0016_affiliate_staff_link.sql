@@ -1,0 +1,1 @@
+ALTER TABLE "affiliates" ADD COLUMN "staff_account_id" uuid;

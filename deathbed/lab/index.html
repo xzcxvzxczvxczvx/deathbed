@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>deathbed · arch lab</title>
+    <style>
+      :root {
+        --primary: #98c8ed;
+        --bg: #0b0d10;
+        --red-1: #e85a5a;
+        --red-2: #c93535;
+        --red-3: #9e2020;
+        --red-4: #6f1414;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--primary);
+        font-family: ui-monospace, "JetBrains Mono", "Fira Code", Consolas, monospace;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+      h1 { font-size: 13px; opacity: 0.6; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 32px; font-weight: 500; }
+
+      .arch-row {
+        display: inline-flex;
+        align-items: flex-start;
+        gap: 0.4em;
+      }
+      .arch-letter {
+        margin: 0;
+        font-family: ui-monospace, "JetBrains Mono", "Fira Code", Consolas, monospace;
+        white-space: pre;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        font-size: clamp(13px, 3.78vw, 52px);
+        background:
+          linear-gradient(180deg, var(--red-1) 0%, var(--red-2) 40%, var(--red-3) 80%, var(--red-4) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 0 28px rgba(176, 46, 46, 0.45);
+        filter: drop-shadow(0 0 6px rgba(176, 46, 46, 0.3));
+      }
+
+      /* Symmetric arch — outer letters shifted down, middle letters at top. */
+      .arch-letter[data-i="0"], .arch-letter[data-i="7"] { transform: translateY(2em); }
+      .arch-letter[data-i="1"], .arch-letter[data-i="6"] { transform: translateY(1em); }
+      .arch-letter[data-i="2"], .arch-letter[data-i="5"] { transform: translateY(0.3em); }
+      .arch-letter[data-i="3"], .arch-letter[data-i="4"] { transform: translateY(0); }
+    </style>
+  </head>
+  <body>
+    <h1>deathbed · arch lab · :4000</h1>
+    <div class="arch-row" id="archRow"></div>
+
+    <script>
+      // Standard 6-row letters; the two outer Ds get an elongated variant.
+      const GLYPHS = {
+        D: [
+          "█████ ",
+          "█    █",
+          "█    █",
+          "█    █",
+          "█    █",
+          "█████ ",
+        ],
+        // Elongated D — taller body for the bookend Ds.
+        D_LONG: [
+          "█████ ",
+          "█    █",
+          "█    █",
+          "█    █",
+          "█    █",
+          "█    █",
+          "█    █",
+          "█    █",
+          "█    █",
+          "█████ ",
+        ],
+        E: [
+          "██████",
+          "█     ",
+          "█████ ",
+          "█     ",
+          "█     ",
+          "██████",
+        ],
+        A: [
+          " ████ ",
+          "█    █",
+          "█    █",
+          "██████",
+          "█    █",
+          "█    █",
+        ],
+        T: [
+          "██████",
+          "  ██  ",
+          "  ██  ",
+          "  ██  ",
+          "  ██  ",
+          "  ██  ",
+        ],
+        H: [
+          "█    █",
+          "█    █",
+          "██████",
+          "█    █",
+          "█    █",
+          "█    █",
+        ],
+        B: [
+          "█████ ",
+          "█    █",
+          "█████ ",
+          "█    █",
+          "█    █",
+          "█████ ",
+        ],
+      };
+
+      // Bookend with elongated Ds, regular shapes for the interior letters.
+      const seq = ["D_LONG", "E", "A", "T", "H", "B", "E", "D_LONG"];
+      const row = document.getElementById("archRow");
+      seq.forEach((key, i) => {
+        const pre = document.createElement("pre");
+        pre.className = "arch-letter";
+        pre.dataset.i = String(i);
+        pre.textContent = GLYPHS[key].join("\n");
+        row.appendChild(pre);
+      });
+    </script>
+  </body>
+</html>

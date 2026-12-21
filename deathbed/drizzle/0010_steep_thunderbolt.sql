@@ -1,0 +1,1 @@
+ALTER TABLE "private"."product_pricing" ADD COLUMN "affiliate_pct" numeric;
